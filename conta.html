@@ -105,7 +105,21 @@ function mostrar(j) {
   }[a.status] || ['-', '', ''];
   e.textContent = textos[0]; e.className = 'estado ' + textos[1]; $('detalhe').textContent = textos[2];
   $('blocoAtiva').classList.toggle('hide', !a.ativa); $('blocoInativa').classList.toggle('hide', a.ativa);
-  if (C.DOWNLOAD) $('btBaixar').href = C.DOWNLOAD; else $('btBaixar').onclick = ev => { ev.preventDefault(); aviso('O instalador fica disponível aqui em breve.'); };
+  $('btBaixar').onclick = async ev => {
+    ev.preventDefault();
+    const b = $('btBaixar'), rotulo = b.textContent;
+    if (b.dataset.ocupado) return;
+    b.dataset.ocupado = '1'; b.textContent = 'Preparando o download...';
+    try {
+      const j = await api({ acao: 'baixar', token: tokenSalvo() });
+      const bin = atob(j.arquivo), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const u = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
+      const a = document.createElement('a'); a.href = u; a.download = j.nome || 'velclipe.zip';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    } catch (e) { aviso(e.message); }
+    delete b.dataset.ocupado; b.textContent = rotulo;
+  };
 }
 async function carregar() {
   const t = tokenSalvo(); if (!t) return;
