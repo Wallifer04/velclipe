@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0c12">
+<title>VelClipe Gravar</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+:root{--bg:#0b0c12;--card:#151722;--card2:#1c1f2e;--line:#2a2e42;--txt:#eef0f7;--mut:#9aa2b8;--acc:#7c5cff;--acc2:#19c3ff;--ok:#22e39a;--bad:#ff5466}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.5 "Segoe UI",system-ui,Roboto,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+.topo{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.topo i{width:38px;height:38px;border-radius:11px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800;position:relative}
+.topo i::after{content:"";position:absolute;right:5px;bottom:5px;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.topo b{font-size:21px}.topo span{color:var(--mut);font-size:15px;margin-left:auto}
+h1{font-size:26px;line-height:1.15;margin:4px 0 6px}
+p.sub{color:var(--mut);margin:0 0 18px;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:18px;color:#fff;cursor:pointer;margin-bottom:10px;background:linear-gradient(135deg,var(--acc),#5b8cff)}
+.bt.rec{background:linear-gradient(135deg,#ff3d6e,#ff7a45);min-height:72px;font-size:20px}
+.bt.sec{background:var(--card2);border:1px solid var(--line);font-weight:600}
+.bt.go{background:linear-gradient(135deg,#1fbf6b,#12a0a0);min-height:66px;font-size:20px}
+.bt:disabled{opacity:.5}
+.bt svg{width:24px;height:24px;flex:none}
+.ponto{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+input,textarea{width:100%;font:inherit;font-size:17px;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-weight:600;margin:0 0 6px;font-size:15px}
+video{width:100%;max-height:52vh;border-radius:14px;background:#000;display:block;margin-bottom:10px}
+.info{color:var(--mut);font-size:14px;margin:0 0 12px}
+.barra{height:14px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.barra div{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .3s}
+.st{margin:10px 0 0;font-weight:600}
+.ok{color:var(--ok)}.erro{color:var(--bad)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hist li:last-child{border:0}
+.hist small{color:var(--mut);display:block}
+.oculto{display:none!important}
+.dica{font-size:14px;color:var(--mut);margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo"><i>V</i><b>VelClipe</b><span>Gravar e enviar</span></div>
+
+  <section id="telaPin" class="card oculto">
+    <h1>Digite seu PIN</h1>
+    <p class="sub">Só uma vez. O celular guarda.</p>
+    <input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN de 6 números">
+    <p id="pinMsg" class="st"></p>
+    <button class="bt" id="pinOk">Entrar</button>
+  </section>
+
+  <section id="telaApp" class="oculto">
+    <div id="escolha">
+      <h1>Grave o vídeo</h1>
+      <p class="sub">Grave, confira e toque em enviar. O Claude recebe, edita e coloca na fila de postagem.</p>
+      <button class="bt rec" id="btFrente"><span class="ponto"></span>Gravar (câmera da frente)</button>
+      <button class="bt sec" id="btTras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Câmera de trás</button>
+      <button class="bt sec" id="btGaleria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>Escolher da galeria</button>
+      <input type="file" id="fFrente" accept="video/*" capture="user" class="oculto">
+      <input type="file" id="fTras" accept="video/*" capture="environment" class="oculto">
+      <input type="file" id="fGaleria" accept="video/*" class="oculto">
+    </div>
+
+    <div id="revisar" class="card oculto">
+      <video id="previa" controls playsinline></video>
+      <p class="info" id="infoArq"></p>
+      <label for="nota">Recado para a edição (opcional)</label>
+      <textarea id="nota" placeholder="Ex.: vídeo de venda, corta o começo, coloca legenda grande"></textarea>
+      <div style="height:12px"></div>
+      <button class="bt go" id="btEnviar">Enviar para o Claude</button>
+      <button class="bt sec" id="btTrocar">Gravar outro</button>
+    </div>
+
+    <div id="enviando" class="card oculto">
+      <h1 id="envTitulo">Enviando…</h1>
+      <p class="sub">Deixe esta tela aberta até terminar.</p>
+      <div class="barra"><div id="barra"></div></div>
+      <p class="st" id="envSt"></p>
+      <button class="bt oculto" id="btDeNovo">Enviar outro vídeo</button>
+      <button class="bt sec oculto" id="btRetentar">Tentar de novo</button>
+    </div>
+
+    <div class="card">
+      <label>Últimos enviados</label>
+      <ul class="hist" id="hist"><li><small>Carregando…</small></li></ul>
+      <p class="dica">"Pronto" = chegou na nuvem. "No PC" = já está no computador para editar.</p>
+    </div>
+    <p class="dica">Dica: no Chrome, toque nos 3 pontinhos e em "Adicionar à tela inicial" para virar um app.</p>
+  </section>
+</div>
+<script>
+{
+const API = "https://uanjwqnfoleguhugorhd.supabase.co/functions/v1/velclip-recebe";
+const $ = id => document.getElementById(id);
+const mostra = (el, s) => el.classList.toggle("oculto", !s);
+let PIN = "";
+try { PIN = localStorage.getItem("velclipe_pin") || ""; } catch (e) {}
+let arquivo = null, url = null;
+
+async function api(corpo) {
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...corpo, pin: PIN }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erro || ("erro " + r.status));
+  return j;
+}
+const mb = n => (n / 1048576).toFixed(n > 1e8 ? 0 : 1) + " MB";
+
+function entrar() { mostra($("telaPin"), false); mostra($("telaApp"), true); historico(); }
+$("pinOk").onclick = async () => {
+  PIN = $("pin").value.trim();
+  $("pinMsg").textContent = "Conferindo…"; $("pinMsg").className = "st";
+  try { await api({ acao: "testar" }); try { localStorage.setItem("velclipe_pin", PIN); } catch (e) {} entrar(); }
+  catch (e) { $("pinMsg").textContent = e.message === "PIN errado" ? "PIN errado. Confira e tente de novo." : "Sem internet? " + e.message; $("pinMsg").className = "st erro"; }
+};
+
+for (const [b, f] of [["btFrente", "fFrente"], ["btTras", "fTras"], ["btGaleria", "fGaleria"]]) {
+  $(b).onclick = () => $(f).click();
+  $(f).onchange = e => { const a = e.target.files[0]; e.target.value = ""; if (a) revisar(a); };
+}
+function revisar(a) {
+  arquivo = a; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(a);
+  $("previa").src = url;
+  $("infoArq").textContent = (a.name || "vídeo") + " · " + mb(a.size);
+  mostra($("escolha"), false); mostra($("revisar"), true); mostra($("enviando"), false);
+}
+$("btTrocar").onclick = () => { arquivo = null; $("previa").removeAttribute("src"); mostra($("revisar"), false); mostra($("escolha"), true); };
+$("btDeNovo").onclick = () => { $("nota").value = ""; $("btTrocar").onclick(); mostra($("enviando"), false); };
+$("btRetentar").onclick = () => enviar();
+$("btEnviar").onclick = () => enviar();
+
+function sobe(u, blob, onp) {
+  return new Promise((ok, falha) => {
+    const x = new XMLHttpRequest();
+    x.open("PUT", u);
+    x.setRequestHeader("Content-Type", "application/octet-stream");
+    x.setRequestHeader("x-upsert", "true");
+    x.upload.onprogress = e => onp(e.loaded);
+    x.onload = () => (x.status >= 200 && x.status < 300) ? ok() : falha(new Error("envio " + x.status));
+    x.onerror = () => falha(new Error("caiu a internet"));
+    x.send(blob);
+  });
+}
+
+async function enviar() {
+  if (!arquivo) return;
+  mostra($("revisar"), false); mostra($("enviando"), true);
+  mostra($("btDeNovo"), false); mostra($("btRetentar"), false);
+  $("envTitulo").textContent = "Enviando…"; $("envSt").className = "st"; $("barra").style.width = "0";
+  let trava = null;
+  try { trava = await navigator.wakeLock?.request("screen"); } catch (e) {}
+  try {
+    const ext = (arquivo.name || "").split(".").pop().toLowerCase() || "mp4";
+    const agora = new Date();
+    const nome = "celular-" + agora.getFullYear() + String(agora.getMonth() + 1).padStart(2, "0") + String(agora.getDate()).padStart(2, "0") + "-" + String(agora.getHours()).padStart(2, "0") + String(agora.getMinutes()).padStart(2, "0") + "." + ext;
+    const ini = await api({ acao: "iniciar", nome, tamanho: arquivo.size, tipo: arquivo.type, nota: $("nota").value.trim() });
+    let feito = 0;
+    for (let i = 0; i < ini.urls.length; i++) {
+      const pedaco = arquivo.slice(i * ini.parte, Math.min(arquivo.size, (i + 1) * ini.parte));
+      for (let t = 1; ; t++) {
+        try {
+          await sobe(ini.urls[i], pedaco, l => {
+            const p = (feito + l) / arquivo.size;
+            $("barra").style.width = (p * 100).toFixed(1) + "%";
+            $("envSt").textContent = Math.floor(p * 100) + "% · " + mb(feito + l) + " de " + mb(arquivo.size);
+          });
+          break;
+        } catch (e) { if (t >= 4) throw e; $("envSt").textContent = "Internet oscilou, tentando de novo…"; await new Promise(r => setTimeout(r, 2500 * t)); }
+      }
+      feito += pedaco.size;
+    }
+    await api({ acao: "concluir", id: ini.id });
+    $("barra").style.width = "100%";
+    $("envTitulo").textContent = "Enviado!";
+    $("envSt").textContent = "O vídeo chegou. O Claude vai editar e colocar na fila do VelClipe.";
+    $("envSt").className = "st ok";
+    mostra($("btDeNovo"), true);
+    historico();
+  } catch (e) {
+    $("envTitulo").textContent = "Não foi";
+    $("envSt").textContent = "Deu erro: " + e.message + ". O vídeo continua aqui, é só tentar de novo.";
+    $("envSt").className = "st erro";
+    mostra($("btRetentar"), true);
+  } finally { try { await trava?.release(); } catch (e) {} }
+}
+
+async function historico() {
+  const ul = $("hist");
+  try {
+    const { itens } = await api({ acao: "historico" });
+    ul.textContent = "";
+    if (!itens.length) { ul.innerHTML = "<li><small>Nenhum vídeo ainda.</small></li>"; return; }
+    for (const it of itens) {
+      const li = document.createElement("li");
+      const d = new Date(it.criado_em);
+      li.textContent = d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + " · " + mb(it.tamanho) + " · " + (it.status === "baixado" ? "No PC ✓" : "Pronto");
+      if (it.nota) { const s = document.createElement("small"); s.textContent = it.nota; li.appendChild(s); }
+      ul.appendChild(li);
+    }
+  } catch (e) {
+    ul.innerHTML = "<li><small>Não deu para carregar agora.</small></li>";
+    if (e.message === "PIN errado") { try { localStorage.removeItem("velclipe_pin"); } catch (x) {} location.reload(); }
+  }
+}
+
+if (PIN) entrar(); else mostra($("telaPin"), true);
+}
+</script>
+</body>
+</html>
