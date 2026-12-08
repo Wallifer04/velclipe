@@ -80,7 +80,7 @@ const salvar = t => { try { t ? localStorage.setItem('velclip_token', t) : local
 
 async function api(corpo) {
   if (!C.API) throw new Error('O site ainda não está ligado ao servidor.');
-  const r = await fetch(C.API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+  const r = await fetch(C.API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...corpo, lang: window.i18n ? window.i18n.lang : 'pt' }) });
   const j = await r.json().catch(() => ({ ok: false, msg: 'Resposta inesperada do servidor.' }));
   if (!j.ok) throw Object.assign(new Error(j.msg || 'Não deu certo. Tente de novo.'), { status: r.status });
   return j;
