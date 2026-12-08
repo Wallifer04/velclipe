@@ -1,6 +1,7 @@
 // Traduções do site VelClipe. Idiomas: pt, en, de, fr, es. Use {mensal}/{anual} para os preços.
 window.IDIOMAS = {
   pt: {
+    d7_q: "O VelClipe garante views ou dinheiro?", d7_a: "Não. O VelClipe é uma ferramenta de edição: ele entrega os cortes prontos, mas views, seguidores e ganhos dependem do seu conteúdo e de cada plataforma.",
     msg_checkout_breve: "O pagamento abre em breve.",
     _nome: "Português",
     meta_title: "VelClipe — o robô que corta as suas lives sozinho",
@@ -84,6 +85,7 @@ window.IDIOMAS = {
     msg_aguarde: "Um instante...", msg_breve: "O instalador fica disponível aqui em breve.", msg_prep: "Preparando o download..."
   },
   en: {
+    d7_q: "Does VelClipe guarantee views or income?", d7_a: "No. VelClipe is an editing tool: it delivers finished clips, but views, followers and any income depend on your content and on each platform.",
     _nome: "English",
     msg_checkout_breve: "Checkout opens soon.",
     meta_title: "VelClipe — the robot that clips your streams for you",
@@ -166,6 +168,7 @@ window.IDIOMAS = {
     msg_aguarde: "One moment...", msg_breve: "The installer will be available here soon.", msg_prep: "Preparing the download..."
   },
   de: {
+    d7_q: "Garantiert VelClipe Aufrufe oder Einnahmen?", d7_a: "Nein. VelClipe ist ein Schnitt-Tool: Es liefert fertige Clips, aber Aufrufe, Follower und Einnahmen hängen von deinen Inhalten und der jeweiligen Plattform ab.",
     _nome: "Deutsch",
     msg_checkout_breve: "Die Bezahlung ist bald verfügbar.",
     meta_title: "VelClipe — der Roboter, der deine Livestreams selbst schneidet",
@@ -248,6 +251,7 @@ window.IDIOMAS = {
     msg_aguarde: "Einen Moment...", msg_breve: "Der Installer ist hier bald verfügbar.", msg_prep: "Download wird vorbereitet..."
   },
   fr: {
+    d7_q: "VelClipe garantit-il des vues ou des revenus ?", d7_a: "Non. VelClipe est un outil de montage : il livre des clips finis, mais les vues, les abonnés et les revenus dépendent de votre contenu et de chaque plateforme.",
     _nome: "Français",
     msg_checkout_breve: "Le paiement ouvre bientôt.",
     meta_title: "VelClipe — le robot qui découpe vos lives tout seul",
@@ -330,6 +334,7 @@ window.IDIOMAS = {
     msg_aguarde: "Un instant...", msg_breve: "L'installateur sera bientôt disponible ici.", msg_prep: "Préparation du téléchargement..."
   },
   es: {
+    d7_q: "¿VelClipe garantiza vistas o ingresos?", d7_a: "No. VelClipe es una herramienta de edición: entrega clips terminados, pero las vistas, los seguidores y los ingresos dependen de tu contenido y de cada plataforma.",
     _nome: "Español",
     msg_checkout_breve: "El pago abre pronto.",
     meta_title: "VelClipe — el robot que corta tus directos solo",
