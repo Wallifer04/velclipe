@@ -27,7 +27,7 @@
   <small data-i18n="hero_small">A partir de R$ 49 por mês. Cancele quando quiser.</small>
 </div>
 
-<section id="video" style="padding-top:10px"><div class="wrap" style="text-align:center">
+<section id="video" style="padding-top:10px" data-so-pt><div class="wrap" style="text-align:center">
   <video class="vid" controls playsinline preload="metadata" poster="capa.jpg">
     <source src="venda.mp4" type="video/mp4">
   </video>
@@ -118,7 +118,7 @@
 </div></section>
 </main>
 
-<footer><div class="wrap"><span data-i18n="footer">VelClipe · <a href="conta.html">Área do assinante</a></span><span id="sup"></span></div></footer>
+<footer><div class="wrap"><span class="legal"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a></span> <span data-i18n="footer">VelClipe · <a href="conta.html">Área do assinante</a></span><span id="sup"></span></div></footer>
 
 <div id="aviso" class="toast hide"></div>
 <script src="config.js"></script>
@@ -128,11 +128,10 @@
 function aviso(t){ const a=document.getElementById('aviso'); a.textContent=t; a.classList.remove('hide'); clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.classList.add('hide'),3500); }
 const C = window.VELCLIP || {};
 if (window.i18n) window.i18n.aplicar();
-document.querySelectorAll('[data-checkout]').forEach(a => {
-  const u = a.dataset.checkout === 'anual' ? C.CHECKOUT_ANUAL : C.CHECKOUT_MENSAL;
-  if (u) a.href = u; else a.addEventListener('click', e => { e.preventDefault(); aviso(window.i18n ? window.i18n.t('msg_breve') : 'Em breve.'); });
-});
-if (C.SUPORTE) document.getElementById('sup').textContent = ' · Suporte: ' + C.SUPORTE;
+document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => {
+  if (a.dataset.vazio) { e.preventDefault(); aviso(window.i18n ? window.i18n.t('msg_checkout_breve') : 'Em breve.'); }
+}));
+if (C.SUPORTE) document.getElementById('sup').textContent = ' · ' + (window.i18n && window.i18n.internacional() ? 'Support' : 'Suporte') + ': ' + C.SUPORTE;
 </script>
 </body>
 </html>

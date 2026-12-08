@@ -7,5 +7,10 @@ window.VELCLIP = {
   CHECKOUT_ANUAL: "https://pay.kiwify.com.br/VLNLOuF",
   PRECO_MENSAL: "49",
   PRECO_ANUAL: "399",
-  SUPORTE: ""
+  // venda internacional (dolar) pela Digistore24: colar aqui os links de pagamento dos 2 produtos
+  CHECKOUT_DS_MENSAL: "",
+  CHECKOUT_DS_ANUAL: "",
+  PRECO_USD_MENSAL: "15",
+  PRECO_USD_ANUAL: "90",
+  SUPORTE: "contato.velbrio@gmail.com"
 };

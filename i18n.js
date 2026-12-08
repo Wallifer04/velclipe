@@ -3,9 +3,24 @@
   var DIC = window.IDIOMAS || {};
   var DISPONIVEIS = Object.keys(DIC);
 
-  function precos() { var C = window.VELCLIP || {}; return { mensal: C.PRECO_MENSAL || "", anual: C.PRECO_ANUAL || "" }; }
+  // Brasil (pt) paga em reais pela Kiwify; os outros idiomas veem dolar e pagam pela Digistore24
+  function internacional() { return LANG !== "pt"; }
+  function precos() {
+    var C = window.VELCLIP || {};
+    if (internacional()) return { mensal: C.PRECO_USD_MENSAL || "", anual: C.PRECO_USD_ANUAL || "" };
+    return { mensal: C.PRECO_MENSAL || "", anual: C.PRECO_ANUAL || "" };
+  }
+  function checkout(plano) {
+    var C = window.VELCLIP || {};
+    if (internacional()) return plano === "anual" ? C.CHECKOUT_DS_ANUAL : C.CHECKOUT_DS_MENSAL;
+    return plano === "anual" ? C.CHECKOUT_ANUAL : C.CHECKOUT_MENSAL;
+  }
 
   function escolher() {
+    try {
+      var q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+      if (q && DIC[q]) { localStorage.setItem("velclipe_lang", q); return q; }
+    } catch (e) {}
     try { var s = localStorage.getItem("velclipe_lang"); if (s && DIC[s]) return s; } catch (e) {}
     var n = (navigator.language || "en").slice(0, 2).toLowerCase();
     return DIC[n] ? n : "en";
@@ -51,7 +66,12 @@
       });
     }
     if (sel) sel.value = LANG;
+    document.querySelectorAll("[data-checkout]").forEach(function (a) {
+      var u = checkout(a.dataset.checkout);
+      a.href = u || "#"; a.dataset.vazio = u ? "" : "1";
+    });
+    document.querySelectorAll("[data-so-pt]").forEach(function (el) { el.style.display = internacional() ? "none" : ""; });
   }
 
-  window.i18n = { t: t, aplicar: aplicar, get lang() { return LANG; } };
+  window.i18n = { t: t, aplicar: aplicar, checkout: checkout, internacional: internacional, get lang() { return LANG; } };
 })();

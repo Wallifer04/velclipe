@@ -63,7 +63,7 @@
   </div>
 </main>
 
-<footer><div class="wrap"><span data-i18n="cta_footer">VelClipe · Use apenas em canais autorizados</span><span id="sup"></span></div></footer>
+<footer><div class="wrap"><span class="legal"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a></span> <span data-i18n="cta_footer">VelClipe · Use apenas em canais autorizados</span><span id="sup"></span></div></footer>
 
 <div id="aviso" class="toast hide"></div>
 <script src="config.js"></script>
@@ -151,11 +151,10 @@ $('form').addEventListener('submit', async ev => {
 });
 $('btSair').onclick = async ev => { ev.preventDefault(); try { await api({ acao: 'sair', token: tokenSalvo() }); } catch (e) {} salvar(''); location.reload(); };
 document.addEventListener('click', ev => { if (ev.target && ev.target.id === 'btAtualizar') { ev.preventDefault(); carregar(); } });
-document.querySelectorAll('[data-checkout]').forEach(a => {
-  const u = a.dataset.checkout === 'anual' ? C.CHECKOUT_ANUAL : C.CHECKOUT_MENSAL;
-  if (u) a.href = u; else a.addEventListener('click', e => { e.preventDefault(); aviso(T('msg_breve')); });
-});
-if (C.SUPORTE) $('sup').textContent = ' · Suporte: ' + C.SUPORTE;
+document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => {
+  if (a.dataset.vazio) { e.preventDefault(); aviso(T('msg_checkout_breve')); }
+}));
+if (C.SUPORTE) $('sup').textContent = ' · ' + (window.i18n && window.i18n.internacional() ? 'Support' : 'Suporte') + ': ' + C.SUPORTE;
 
 if (window.i18n) window.i18n.aplicar();
 // Quando trocar o idioma, re-renderiza a parte dinâmica (status/detalhe/botão enviar).
