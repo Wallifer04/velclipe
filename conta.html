@@ -3,71 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VelClipe - área do assinante</title>
+<title data-i18n="cta_meta_title">VelClipe - área do assinante</title>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="topo"><div class="wrap">
   <a class="marca" href="index.html"><i>V</i>VelClipe</a>
-  <nav><a class="bt sec hide" id="btSair" href="#">Sair</a></nav>
+  <nav>
+    <select id="seletorIdioma" aria-label="Idioma" class="idioma"></select>
+    <a class="bt sec hide" id="btSair" href="#" data-i18n="cta_sair">Sair</a>
+  </nav>
 </div></header>
 
 <main class="wrap">
   <!-- entrar / criar conta -->
   <div class="caixa" id="telaEntrar">
     <div class="abas">
-      <button id="abaLogin" class="on" type="button">Entrar</button>
-      <button id="abaCad" type="button">Criar conta</button>
+      <button id="abaLogin" class="on" type="button" data-i18n="cta_aba_entrar">Entrar</button>
+      <button id="abaCad" type="button" data-i18n="cta_aba_criar">Criar conta</button>
     </div>
     <form id="form">
-      <label for="email">E-mail (o mesmo da compra)</label>
+      <label for="email" data-i18n="cta_email">E-mail (o mesmo da compra)</label>
       <input type="email" id="email" autocomplete="email" required>
-      <label for="senha">Senha</label>
+      <label for="senha" data-i18n="cta_senha">Senha</label>
       <input type="password" id="senha" autocomplete="current-password" minlength="8" required>
       <div id="soCad" class="hide">
-        <label for="senha2">Repita a senha</label>
+        <label for="senha2" data-i18n="cta_senha2">Repita a senha</label>
         <input type="password" id="senha2" autocomplete="new-password" minlength="8">
         <label class="tog"><input type="checkbox" id="aceite">
-          <span>Declaro que vou usar o VelClipe apenas em lives minhas ou de canais que me autorizaram a clipar.</span></label>
+          <span data-i18n="cta_aceite">Declaro que vou usar o VelClipe apenas em lives minhas ou de canais que me autorizaram a clipar.</span></label>
       </div>
-      <button class="bt" id="btEnviar" type="submit" style="width:100%;margin-top:16px">Entrar</button>
+      <button class="bt" id="btEnviar" type="submit" style="width:100%;margin-top:16px" data-i18n="cta_entrar">Entrar</button>
       <div class="msg" id="msg"></div>
     </form>
   </div>
 
   <!-- área do assinante -->
   <div class="caixa larga hide" id="telaConta">
-    <h2 style="margin-top:0">Sua assinatura <span class="estado" id="estado"></span></h2>
+    <h2 style="margin-top:0"><span data-i18n="cta_sua_assinatura">Sua assinatura</span> <span class="estado" id="estado"></span></h2>
     <p class="sub" id="quem"></p>
     <p id="detalhe"></p>
 
     <div id="blocoAtiva" class="hide">
-      <a class="bt go" id="btBaixar" href="#">Baixar o VelClipe</a>
+      <a class="bt go" id="btBaixar" href="#" data-i18n="cta_baixar">Baixar o VelClipe</a>
       <ol class="passos">
-        <li>Extraia a pasta para um lugar simples, por exemplo C:\VelClipe.</li>
-        <li>Dê dois cliques em INSTALAR.bat e siga a tela.</li>
-        <li>Abra o PAINEL.bat e entre com o e-mail e a senha desta conta.</li>
-        <li>Coloque o seu canal e clique em Iniciar antes da live.</li>
+        <li data-i18n="cta_passo1">Extraia a pasta para um lugar simples, por exemplo C:\VelClipe.</li>
+        <li data-i18n="cta_passo2">Dê dois cliques em INSTALAR.bat e siga a tela.</li>
+        <li data-i18n="cta_passo3">Abra o PAINEL.bat e entre com o e-mail e a senha desta conta.</li>
+        <li data-i18n="cta_passo4">Coloque o seu canal e clique em Iniciar antes da live.</li>
       </ol>
     </div>
 
     <div id="blocoInativa" class="hide">
-      <p class="sub">Para usar o VelClipe, escolha um plano. Pague com o mesmo e-mail desta conta; a liberação é automática em poucos minutos.</p>
-      <a class="bt" data-checkout="mensal" href="#">Assinar mensal · R$ <span data-preco="mensal"></span></a>
-      <a class="bt go" data-checkout="anual" href="#" style="font-size:16px;padding:12px 20px;margin-left:8px">Assinar anual · R$ <span data-preco="anual"></span></a>
-      <p class="msg">Já pagou? <a href="#" id="btAtualizar">Atualizar</a>. Se usou outro e-mail na compra, fale com o suporte.</p>
+      <p class="sub" data-i18n="cta_inativa_sub">Para usar o VelClipe, escolha um plano. Pague com o mesmo e-mail desta conta; a liberação é automática em poucos minutos.</p>
+      <a class="bt" data-checkout="mensal" href="#" data-i18n="cta_bt_mensal">Assinar mensal</a>
+      <a class="bt go" data-checkout="anual" href="#" style="font-size:16px;padding:12px 20px;margin-left:8px" data-i18n="cta_bt_anual">Assinar anual</a>
+      <p class="msg" data-i18n="cta_japagou">Já pagou? <a href="#" id="btAtualizar">Atualizar</a>. Se usou outro e-mail na compra, fale com o suporte.</p>
     </div>
   </div>
 </main>
 
-<footer><div class="wrap">VelClipe · Use apenas em canais autorizados<span id="sup"></span></div></footer>
+<footer><div class="wrap"><span data-i18n="cta_footer">VelClipe · Use apenas em canais autorizados</span><span id="sup"></span></div></footer>
 
 <div id="aviso" class="toast hide"></div>
 <script src="config.js"></script>
+<script src="idiomas.js"></script>
+<script src="i18n.js"></script>
 <script>
 function aviso(t){ const a=document.getElementById('aviso'); a.textContent=t; a.classList.remove('hide'); clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.classList.add('hide'),3500); }
 const C = window.VELCLIP || {}, $ = id => document.getElementById(id);
-let modo = 'login';
+const T = (k, v) => window.i18n ? window.i18n.t(k, v) : k;
+const LOC = { pt:'pt-BR', en:'en-US', de:'de-DE', fr:'fr-FR', es:'es-ES' };
+let modo = 'login', ultimo = null;
 const tokenSalvo = () => { try { return localStorage.getItem('velclip_token') || ''; } catch (e) { return ''; } };
 const salvar = t => { try { t ? localStorage.setItem('velclip_token', t) : localStorage.removeItem('velclip_token'); } catch (e) {} };
 
@@ -83,33 +90,38 @@ function setModo(m) {
   modo = m;
   $('abaLogin').classList.toggle('on', m === 'login'); $('abaCad').classList.toggle('on', m === 'cadastro');
   $('soCad').classList.toggle('hide', m === 'login');
-  $('btEnviar').textContent = m === 'login' ? 'Entrar' : 'Criar conta';
+  $('btEnviar').textContent = m === 'login' ? T('cta_entrar') : T('cta_criar');
   $('senha').autocomplete = m === 'login' ? 'current-password' : 'new-password';
   msg('');
 }
 $('abaLogin').onclick = () => setModo('login');
 $('abaCad').onclick = () => setModo('cadastro');
 
+const MAPA = {
+  ativa:          ['st_ativa', 'ok',  'dt_ativa'],
+  cancelada:      ['st_cancelada', 'warn', 'dt_cancelada'],
+  atrasada:       ['st_atrasada', 'warn', 'dt_atrasada'],
+  vencida:        ['st_vencida', 'bad', 'dt_vencida'],
+  estornada:      ['st_encerrada', 'bad', 'dt_encerrada'],
+  sem_assinatura: ['st_sem', 'bad', 'dt_sem']
+};
+
 function mostrar(j) {
+  ultimo = j;
   $('telaEntrar').classList.add('hide'); $('telaConta').classList.remove('hide'); $('btSair').classList.remove('hide');
   const a = j.assinatura, e = $('estado');
   $('quem').textContent = j.email;
-  const ate = a.valida_ate ? new Date(a.valida_ate).toLocaleDateString('pt-BR') : '';
-  const textos = {
-    ativa: ['ATIVA', 'ok', 'Plano ' + (a.plano || '') + '. Próxima renovação por volta de ' + ate + '.'],
-    cancelada: ['CANCELADA', 'warn', 'Você cancelou a renovação. O VelClipe funciona até ' + ate + '.'],
-    atrasada: ['PAGAMENTO ATRASADO', 'warn', 'O último pagamento não foi confirmado. O VelClipe funciona até ' + ate + '.'],
-    vencida: ['VENCIDA', 'bad', 'A assinatura venceu em ' + ate + '.'],
-    estornada: ['ENCERRADA', 'bad', 'A compra foi estornada.'],
-    sem_assinatura: ['SEM ASSINATURA', 'bad', 'Ainda não encontramos uma compra com este e-mail.']
-  }[a.status] || ['-', '', ''];
-  e.textContent = textos[0]; e.className = 'estado ' + textos[1]; $('detalhe').textContent = textos[2];
+  const loc = LOC[window.i18n ? window.i18n.lang : 'pt'] || 'pt-BR';
+  const ate = a.valida_ate ? new Date(a.valida_ate).toLocaleDateString(loc) : '';
+  const m = MAPA[a.status] || ['', '', ''];
+  e.textContent = m[0] ? T(m[0]) : '-'; e.className = 'estado ' + m[1];
+  $('detalhe').textContent = m[2] ? T(m[2], { plano: a.plano || '', ate: ate }) : '';
   $('blocoAtiva').classList.toggle('hide', !a.ativa); $('blocoInativa').classList.toggle('hide', a.ativa);
   $('btBaixar').onclick = async ev => {
     ev.preventDefault();
     const b = $('btBaixar'), rotulo = b.textContent;
     if (b.dataset.ocupado) return;
-    b.dataset.ocupado = '1'; b.textContent = 'Preparando o download...';
+    b.dataset.ocupado = '1'; b.textContent = T('msg_prep');
     try {
       const j = await api({ acao: 'baixar', token: tokenSalvo() });
       const bin = atob(j.arquivo), bytes = new Uint8Array(bin.length);
@@ -129,22 +141,25 @@ $('form').addEventListener('submit', async ev => {
   ev.preventDefault();
   const email = $('email').value.trim(), senha = $('senha').value;
   if (modo === 'cadastro') {
-    if (senha !== $('senha2').value) return msg('As senhas não são iguais.', 'bad');
-    if (!$('aceite').checked) return msg('Marque a declaração de uso em canais autorizados.', 'bad');
+    if (senha !== $('senha2').value) return msg(T('msg_senhas'), 'bad');
+    if (!$('aceite').checked) return msg(T('msg_aceite'), 'bad');
   }
-  $('btEnviar').disabled = true; msg('Um instante...');
+  $('btEnviar').disabled = true; msg(T('msg_aguarde'));
   try { const j = await api({ acao: modo, email, senha }); salvar(j.token); mostrar(j); }
   catch (e) { msg(e.message, 'bad'); }
   $('btEnviar').disabled = false;
 });
 $('btSair').onclick = async ev => { ev.preventDefault(); try { await api({ acao: 'sair', token: tokenSalvo() }); } catch (e) {} salvar(''); location.reload(); };
-$('btAtualizar').onclick = ev => { ev.preventDefault(); carregar(); };
-document.querySelectorAll('[data-preco]').forEach(e => { e.textContent = e.dataset.preco === 'anual' ? C.PRECO_ANUAL : C.PRECO_MENSAL; });
+document.addEventListener('click', ev => { if (ev.target && ev.target.id === 'btAtualizar') { ev.preventDefault(); carregar(); } });
 document.querySelectorAll('[data-checkout]').forEach(a => {
   const u = a.dataset.checkout === 'anual' ? C.CHECKOUT_ANUAL : C.CHECKOUT_MENSAL;
-  if (u) a.href = u; else a.addEventListener('click', e => { e.preventDefault(); aviso('As assinaturas abrem em breve.'); });
+  if (u) a.href = u; else a.addEventListener('click', e => { e.preventDefault(); aviso(T('msg_breve')); });
 });
 if (C.SUPORTE) $('sup').textContent = ' · Suporte: ' + C.SUPORTE;
+
+if (window.i18n) window.i18n.aplicar();
+// Quando trocar o idioma, re-renderiza a parte dinâmica (status/detalhe/botão enviar).
+window.aoTrocarIdioma = () => { setModo(modo); if (ultimo) mostrar(ultimo); };
 carregar();
 </script>
 </body>

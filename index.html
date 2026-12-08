@@ -3,130 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VelClipe - o robô que corta as suas lives sozinho</title>
-<meta name="description" content="O VelClipe grava a sua live da Twitch, acha os melhores momentos e entrega os cortes verticais já editados, com legenda, gancho e zoom.">
+<title data-i18n="meta_title">VelClipe - o robô que corta as suas lives sozinho</title>
+<meta name="description" data-i18n="meta_desc" data-i18n-attr="content" content="O VelClipe grava a sua live da Twitch, acha os melhores momentos e entrega os cortes verticais já editados, com legenda, gancho e zoom.">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="topo"><div class="wrap">
   <a class="marca" href="index.html"><i>V</i>VelClipe</a>
   <nav>
-    <a href="#como">Como funciona</a>
-    <a href="#planos">Planos</a>
-    <a href="#duvidas">Dúvidas</a>
-    <a class="bt sec" href="conta.html">Entrar</a>
+    <a href="#como" data-i18n="nav_como">Como funciona</a>
+    <a href="#planos" data-i18n="nav_planos">Planos</a>
+    <a href="#duvidas" data-i18n="nav_duvidas">Dúvidas</a>
+    <select id="seletorIdioma" aria-label="Idioma" class="idioma"></select>
+    <a class="bt sec" href="conta.html" data-i18n="nav_entrar">Entrar</a>
   </nav>
 </div></header>
 
 <main>
 <div class="wrap hero">
-  <h1>Você faz a live.<br>O robô entrega <b>os cortes prontos</b>.</h1>
-  <p>O VelClipe grava a sua live da Twitch, acha os momentos em que o chat e você reagem e monta os cortes verticais já editados, prontos para postar.</p>
-  <a class="bt go" href="#planos">Assinar o VelClipe</a>
-  <small>A partir de R$ <span data-preco="mensal">49</span> por mês. Cancele quando quiser.</small>
+  <h1 data-i18n="hero_h1">Você faz a live.<br>O robô entrega <b>os cortes prontos</b>.</h1>
+  <p data-i18n="hero_p">O VelClipe grava a sua live da Twitch, acha os momentos em que o chat e você reagem e monta os cortes verticais já editados, prontos para postar.</p>
+  <a class="bt go" href="#planos" data-i18n="hero_cta">Assinar o VelClipe</a>
+  <small data-i18n="hero_small">A partir de R$ 49 por mês. Cancele quando quiser.</small>
 </div>
 
 <section id="video" style="padding-top:10px"><div class="wrap" style="text-align:center">
   <video class="vid" controls playsinline preload="metadata" poster="capa.jpg">
     <source src="venda.mp4" type="video/mp4">
   </video>
-  <p class="sub" style="margin-top:14px">Veja o VelClipe funcionando em 2 minutos.</p>
-  <p class="sub" style="font-size:13px;margin-top:-14px">Os valores citados no vídeo são exemplos. O VelClipe entrega os cortes prontos; o resultado de cada canal varia.</p>
+  <p class="sub" style="margin-top:14px" data-i18n="video_sub">Veja o VelClipe funcionando em 2 minutos.</p>
+  <p class="sub" style="font-size:13px;margin-top:-14px" data-i18n="video_nota">Os valores citados no vídeo são exemplos. O VelClipe entrega os cortes prontos; o resultado de cada canal varia.</p>
 </div></section>
 
 <section id="como"><div class="wrap">
-  <h2>Como funciona</h2>
-  <p class="sub">Você instala uma vez no seu PC. Depois é só abrir antes da live.</p>
+  <h2 data-i18n="como_h2">Como funciona</h2>
+  <p class="sub" data-i18n="como_sub">Você instala uma vez no seu PC. Depois é só abrir antes da live.</p>
   <div class="grade">
-    <div class="card"><div class="num">1</div><h3>Grava do primeiro segundo</h3><p>Abra o VelClipe antes de entrar ao vivo. Ele espera a live começar e grava tudo sozinho.</p></div>
-    <div class="card"><div class="num">2</div><h3>Acha os melhores momentos</h3><p>Ele acompanha o chat e a sua voz. Quando o chat explode ou você reage forte, o momento é marcado.</p></div>
-    <div class="card"><div class="num">3</div><h3>Entrega o corte editado</h3><p>A cada 30 minutos de live saem cortes verticais de 1 minuto a 1min30, numa pasta do seu PC.</p></div>
+    <div class="card"><div class="num">1</div><h3 data-i18n="c1_h">Grava do primeiro segundo</h3><p data-i18n="c1_p">Abra o VelClipe antes de entrar ao vivo. Ele espera a live começar e grava tudo sozinho.</p></div>
+    <div class="card"><div class="num">2</div><h3 data-i18n="c2_h">Acha os melhores momentos</h3><p data-i18n="c2_p">Ele acompanha o chat e a sua voz. Quando o chat explode ou você reage forte, o momento é marcado.</p></div>
+    <div class="card"><div class="num">3</div><h3 data-i18n="c3_h">Entrega o corte editado</h3><p data-i18n="c3_p">A cada 30 minutos de live saem cortes verticais de 1 minuto a 1min30, numa pasta do seu PC.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>O corte já sai editado</h2>
-  <p class="sub">Não é um recorte cru. É um vídeo pronto para o TikTok, o Reels e o Shorts.</p>
+  <h2 data-i18n="edit_h2">O corte já sai editado</h2>
+  <p class="sub" data-i18n="edit_sub">Não é um recorte cru. É um vídeo pronto para o TikTok, o Reels e o Shorts.</p>
   <div class="grade">
-    <div class="card"><h3>Legenda palavra por palavra</h3><p>Legenda grande e animada, com a palavra da vez em destaque.</p></div>
-    <div class="card"><h3>Gancho no começo</h3><p>O vídeo abre com o melhor trecho e um título fixo, para segurar quem está passando.</p></div>
-    <div class="card"><h3>Corte de silêncios e zoom</h3><p>Os tempos mortos saem, e a câmera aproxima na hora da reação.</p></div>
-    <div class="card"><h3>Webcam em destaque</h3><p>Ele encontra a sua webcam na tela e monta o formato vertical com ela e o jogo.</p></div>
-    <div class="card"><h3>Sua marca no vídeo</h3><p>Seu logo no canto de todos os cortes e o nome do seu canal na faixa.</p></div>
-    <div class="card"><h3>Suas imagens de reação</h3><p>Envie os seus memes e eles entram na hora certa da fala.</p></div>
+    <div class="card"><h3 data-i18n="e1_h">Legenda palavra por palavra</h3><p data-i18n="e1_p">Legenda grande e animada, com a palavra da vez em destaque.</p></div>
+    <div class="card"><h3 data-i18n="e2_h">Gancho no começo</h3><p data-i18n="e2_p">O vídeo abre com o melhor trecho e um título fixo, para segurar quem está passando.</p></div>
+    <div class="card"><h3 data-i18n="e3_h">Corte de silêncios e zoom</h3><p data-i18n="e3_p">Os tempos mortos saem, e a câmera aproxima na hora da reação.</p></div>
+    <div class="card"><h3 data-i18n="e4_h">Webcam em destaque</h3><p data-i18n="e4_p">Ele encontra a sua webcam na tela e monta o formato vertical com ela e o jogo.</p></div>
+    <div class="card"><h3 data-i18n="e5_h">Sua marca no vídeo</h3><p data-i18n="e5_p">Seu logo no canto de todos os cortes e o nome do seu canal na faixa.</p></div>
+    <div class="card"><h3 data-i18n="e6_h">Suas imagens de reação</h3><p data-i18n="e6_p">Envie os seus memes e eles entram na hora certa da fala.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Por que é diferente</h2>
-  <p class="sub">A maioria das ferramentas corta vídeos que já estão publicados. O VelClipe corta a live enquanto ela acontece.</p>
+  <h2 data-i18n="dif_h2">Por que é diferente</h2>
+  <p class="sub" data-i18n="dif_sub">A maioria das ferramentas corta vídeos que já estão publicados. O VelClipe corta a live enquanto ela acontece.</p>
   <table class="tab">
-    <tr><th></th><th>Clipador de vídeo publicado</th><th>VelClipe</th></tr>
-    <tr><td>De onde vem o corte</td><td>De um vídeo que já está no YouTube</td><td>Direto da live, na hora</td></tr>
-    <tr><td>Quando você posta</td><td>Depois que o vídeo já rodou</td><td>No mesmo dia da live, antes de todo mundo</td></tr>
-    <tr><td>Como escolhe o momento</td><td>Só pelo áudio ou pelo texto</td><td>Pela reação do chat e pela sua voz</td></tr>
-    <tr><td>Onde roda</td><td>Em geral na nuvem, com limite de minutos</td><td>No seu PC, sem limite de lives</td></tr>
+    <tr><th></th><th data-i18n="tab_hb">Clipador de vídeo publicado</th><th data-i18n="tab_hc">VelClipe</th></tr>
+    <tr><td data-i18n="tab_r1_l">De onde vem o corte</td><td data-i18n="tab_r1_a">De um vídeo que já está no YouTube</td><td data-i18n="tab_r1_b">Direto da live, na hora</td></tr>
+    <tr><td data-i18n="tab_r2_l">Quando você posta</td><td data-i18n="tab_r2_a">Depois que o vídeo já rodou</td><td data-i18n="tab_r2_b">No mesmo dia da live, antes de todo mundo</td></tr>
+    <tr><td data-i18n="tab_r3_l">Como escolhe o momento</td><td data-i18n="tab_r3_a">Só pelo áudio ou pelo texto</td><td data-i18n="tab_r3_b">Pela reação do chat e pela sua voz</td></tr>
+    <tr><td data-i18n="tab_r4_l">Onde roda</td><td data-i18n="tab_r4_a">Em geral na nuvem, com limite de minutos</td><td data-i18n="tab_r4_b">No seu PC, sem limite de lives</td></tr>
   </table>
 </div></section>
 
 <section><div class="wrap">
   <div class="aviso">
-    <b>Use só em lives suas ou de canais que te autorizaram.</b>
-    O VelClipe foi feito para o streamer cortar as próprias lives e para clipadores que têm autorização do dono do canal. Gravar e repostar a live de outra pessoa sem permissão viola os direitos dela e as regras das plataformas, e a responsabilidade é de quem posta. Ao assinar, você confirma que vai usar o VelClipe apenas em canais autorizados.
+    <b data-i18n="aviso_b">Use só em lives suas ou de canais que te autorizaram.</b>
+    <span data-i18n="aviso_p">O VelClipe foi feito para o streamer cortar as próprias lives e para clipadores que têm autorização do dono do canal. Gravar e repostar a live de outra pessoa sem permissão viola os direitos dela e as regras das plataformas, e a responsabilidade é de quem posta. Ao assinar, você confirma que vai usar o VelClipe apenas em canais autorizados.</span>
   </div>
 </div></section>
 
 <section id="planos"><div class="wrap">
-  <h2 style="text-align:center">Planos</h2>
-  <p class="sub" style="text-align:center">Um preço só, com tudo incluído. 7 dias de garantia.</p>
+  <h2 style="text-align:center" data-i18n="planos_h2">Planos</h2>
+  <p class="sub" style="text-align:center" data-i18n="planos_sub">Um preço só, com tudo incluído. 7 dias de garantia.</p>
   <div class="planos">
     <div class="card plano">
-      <h3>Mensal</h3>
-      <div class="preco">R$ <span data-preco="mensal" style="font-size:44px;color:inherit;font-weight:800">49</span><span> /mês</span></div>
-      <ul><li>Lives ilimitadas no seu canal</li><li>Todas as edições</li><li>Atualizações incluídas</li><li>Cancele quando quiser</li></ul>
-      <a class="bt" data-checkout="mensal" href="#">Assinar mensal</a>
+      <h3 data-i18n="plano_m_h">Mensal</h3>
+      <div class="preco" data-i18n="plano_m_preco">R$ <b style="font-size:44px;font-weight:800">49</b><span> /mês</span></div>
+      <ul><li data-i18n="plano_m_li1">Lives ilimitadas no seu canal</li><li data-i18n="plano_m_li2">Todas as edições</li><li data-i18n="plano_m_li3">Atualizações incluídas</li><li data-i18n="plano_m_li4">Cancele quando quiser</li></ul>
+      <a class="bt" data-checkout="mensal" href="#" data-i18n="plano_m_bt">Assinar mensal</a>
     </div>
     <div class="card plano dest">
-      <div class="selo">Economize 32%</div>
-      <h3>Anual</h3>
-      <div class="preco">R$ <span data-preco="anual" style="font-size:44px;color:inherit;font-weight:800">399</span><span> /ano</span></div>
-      <ul><li>Tudo do plano mensal</li><li>Equivale a R$ 33 por mês</li><li>Um pagamento só no ano</li><li>7 dias de garantia</li></ul>
-      <a class="bt go" data-checkout="anual" href="#" style="font-size:16px;padding:12px 20px">Assinar anual</a>
+      <div class="selo" data-i18n="plano_a_selo">Economize 32%</div>
+      <h3 data-i18n="plano_a_h">Anual</h3>
+      <div class="preco" data-i18n="plano_a_preco">R$ <b style="font-size:44px;font-weight:800">399</b><span> /ano</span></div>
+      <ul><li data-i18n="plano_a_li1">Tudo do plano mensal</li><li data-i18n="plano_a_li2">Equivale a R$ 33 por mês</li><li data-i18n="plano_a_li3">Um pagamento só no ano</li><li data-i18n="plano_a_li4">7 dias de garantia</li></ul>
+      <a class="bt go" data-checkout="anual" href="#" style="font-size:16px;padding:12px 20px" data-i18n="plano_a_bt">Assinar anual</a>
     </div>
   </div>
-  <p class="sub" style="text-align:center;margin-top:18px">Depois de pagar, crie a sua conta com o <b>mesmo e-mail da compra</b> em <a href="conta.html">Entrar</a> e baixe o instalador.</p>
+  <p class="sub" style="text-align:center;margin-top:10px;font-size:13px" data-i18n="planos_moeda"></p>
+  <p class="sub" style="text-align:center;margin-top:8px" data-i18n="planos_nota">Depois de pagar, crie a sua conta com o <b>mesmo e-mail da compra</b> em <a href="conta.html">Entrar</a> e baixe o instalador.</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>O que o seu PC precisa</h2>
+  <h2 data-i18n="pc_h2">O que o seu PC precisa</h2>
   <div class="dupla">
-    <div class="card"><h3>Obrigatório</h3><p>Windows 10 ou 11, internet estável e cerca de 5 GB livres em disco. Cada assinatura vale para 1 computador por vez.</p></div>
-    <div class="card"><h3>Recomendado</h3><p>Placa de vídeo NVIDIA com 4 GB ou mais. Sem ela o VelClipe funciona, mas a edição fica bem mais lenta.</p></div>
+    <div class="card"><h3 data-i18n="pc_ob_h">Obrigatório</h3><p data-i18n="pc_ob_p">Windows 10 ou 11, internet estável e cerca de 5 GB livres em disco. Cada assinatura vale para 1 computador por vez.</p></div>
+    <div class="card"><h3 data-i18n="pc_rec_h">Recomendado</h3><p data-i18n="pc_rec_p">Placa de vídeo NVIDIA com 4 GB ou mais. Sem ela o VelClipe funciona, mas a edição fica bem mais lenta.</p></div>
   </div>
 </div></section>
 
 <section id="duvidas"><div class="wrap">
-  <h2>Dúvidas</h2>
-  <details><summary>Ele posta os cortes sozinho?</summary><p>Ainda não. Hoje ele entrega os vídeos prontos numa pasta, com o tema no nome do arquivo, e você posta onde quiser.</p></details>
-  <details><summary>Funciona se a minha live não tem chat?</summary><p>Funciona. Sem chat, ele escolhe os momentos pela sua voz e pelo volume do áudio.</p></details>
-  <details><summary>Posso usar em qualquer canal?</summary><p>Só no seu canal ou em canais que te autorizaram a clipar. Veja o aviso acima.</p></details>
-  <details><summary>O que acontece se eu cancelar?</summary><p>Você usa até o fim do período já pago. Depois disso o VelClipe para de gravar, e os cortes que já foram feitos continuam no seu PC.</p></details>
-  <details><summary>Posso instalar em dois computadores?</summary><p>A assinatura vale para 1 computador por vez. Para trocar de PC, o antigo precisa ficar 12 horas sem usar.</p></details>
-  <details><summary>Tem garantia?</summary><p>Tem. Se pedir em até 7 dias da compra, o valor é devolvido.</p></details>
+  <h2 data-i18n="duv_h2">Dúvidas</h2>
+  <details><summary data-i18n="d1_q">Ele posta os cortes sozinho?</summary><p data-i18n="d1_a">Ainda não. Hoje ele entrega os vídeos prontos numa pasta, com o tema no nome do arquivo, e você posta onde quiser.</p></details>
+  <details><summary data-i18n="d2_q">Funciona se a minha live não tem chat?</summary><p data-i18n="d2_a">Funciona. Sem chat, ele escolhe os momentos pela sua voz e pelo volume do áudio.</p></details>
+  <details><summary data-i18n="d3_q">Posso usar em qualquer canal?</summary><p data-i18n="d3_a">Só no seu canal ou em canais que te autorizaram a clipar. Veja o aviso acima.</p></details>
+  <details><summary data-i18n="d4_q">O que acontece se eu cancelar?</summary><p data-i18n="d4_a">Você usa até o fim do período já pago. Depois disso o VelClipe para de gravar, e os cortes que já foram feitos continuam no seu PC.</p></details>
+  <details><summary data-i18n="d5_q">Posso instalar em dois computadores?</summary><p data-i18n="d5_a">A assinatura vale para 1 computador por vez. Para trocar de PC, o antigo precisa ficar 12 horas sem usar.</p></details>
+  <details><summary data-i18n="d6_q">Tem garantia?</summary><p data-i18n="d6_a">Tem. Se pedir em até 7 dias da compra, o valor é devolvido.</p></details>
 </div></section>
 </main>
 
-<footer><div class="wrap">VelClipe · <a href="conta.html">Área do assinante</a><span id="sup"></span></div></footer>
+<footer><div class="wrap"><span data-i18n="footer">VelClipe · <a href="conta.html">Área do assinante</a></span><span id="sup"></span></div></footer>
 
 <div id="aviso" class="toast hide"></div>
 <script src="config.js"></script>
+<script src="idiomas.js"></script>
+<script src="i18n.js"></script>
 <script>
 function aviso(t){ const a=document.getElementById('aviso'); a.textContent=t; a.classList.remove('hide'); clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.classList.add('hide'),3500); }
 const C = window.VELCLIP || {};
-document.querySelectorAll('[data-preco]').forEach(e => { e.textContent = e.dataset.preco === 'anual' ? C.PRECO_ANUAL : C.PRECO_MENSAL; });
+if (window.i18n) window.i18n.aplicar();
 document.querySelectorAll('[data-checkout]').forEach(a => {
   const u = a.dataset.checkout === 'anual' ? C.CHECKOUT_ANUAL : C.CHECKOUT_MENSAL;
-  if (u) a.href = u; else a.addEventListener('click', e => { e.preventDefault(); aviso('As assinaturas abrem em breve.'); });
+  if (u) a.href = u; else a.addEventListener('click', e => { e.preventDefault(); aviso(window.i18n ? window.i18n.t('msg_breve') : 'Em breve.'); });
 });
 if (C.SUPORTE) document.getElementById('sup').textContent = ' · Suporte: ' + C.SUPORTE;
 </script>
