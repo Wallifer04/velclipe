@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0c12">
+<title>VelClipe Gravar Tela</title>
+<link rel="icon" href="icone.png">
+<style>
+:root{--bg:#0b0c12;--card:#151722;--card2:#1c1f2e;--line:#2a2e42;--txt:#eef0f7;--mut:#9aa2b8;--acc:#7c5cff;--ok:#22e39a;--bad:#ff5466;--rec:#ff3d6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.5 "Segoe UI",system-ui,Roboto,sans-serif}
+.app{max-width:760px;margin:0 auto;padding:22px 18px 50px}
+.topo{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.topo i{width:38px;height:38px;border-radius:11px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800;position:relative}
+.topo i::after{content:"";position:absolute;right:5px;bottom:5px;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.topo b{font-size:21px}.topo span{color:var(--mut);font-size:15px;margin-left:auto}
+h1{font-size:28px;line-height:1.15;margin:4px 0 8px}
+p.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:18px;color:#fff;cursor:pointer;margin-bottom:10px;background:linear-gradient(135deg,var(--acc),#5b8cff)}
+.bt.rec{background:linear-gradient(135deg,var(--rec),#ff7a45);min-height:70px;font-size:20px}
+.bt.sec{background:var(--card2);border:1px solid var(--line);font-weight:600}
+.bt.go{background:linear-gradient(135deg,#1fbf6b,#12a0a0);min-height:64px;font-size:20px}
+.bt:disabled{opacity:.5;cursor:default}
+.ponto{width:16px;height:16px;border-radius:50%;background:#fff}
+.lin{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:16px}
+.lin input{width:22px;height:22px;accent-color:var(--acc)}
+input[type=password],input[type=text],textarea{width:100%;font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+textarea{min-height:80px;resize:vertical}
+label.t{display:block;font-weight:600;margin:0 0 6px;font-size:15px}
+ol{margin:0;padding-left:22px;color:var(--mut)}ol li{margin:4px 0}ol b{color:var(--txt)}
+video{width:100%;border-radius:14px;background:#000;display:block;margin-bottom:12px}
+.grav{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;margin-bottom:12px}
+.grav .bola{width:18px;height:18px;border-radius:50%;background:var(--rec);animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.grav .bola{animation:none}}
+.conta{font-size:120px;font-weight:800;text-align:center;line-height:1;margin:10px 0}
+.barra{height:14px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.barra div{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .3s}
+.st{margin:10px 0 0;font-weight:600}.ok{color:var(--ok)}.erro{color:var(--bad)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.dupla{grid-template-columns:1fr}}
+.oculto{display:none!important}
+.dica{font-size:14px;color:var(--mut);margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo"><i>V</i><b>VelClipe</b><span>Gravar a tela</span></div>
+
+  <section id="telaPin" class="card oculto">
+    <h1>Digite seu PIN</h1>
+    <p class="sub">O mesmo do app do celular. Só uma vez.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN">
+    <p id="pinMsg" class="st"></p>
+    <button class="bt" id="pinOk">Entrar</button>
+  </section>
+
+  <section id="telaApp" class="oculto">
+    <div id="passo1">
+      <h1>Gravar a tela do VelClipe</h1>
+      <p class="sub">Grave a aba do painel enquanto o celular grava seu rosto. Depois o Claude junta os dois vídeos.</p>
+      <div class="card">
+        <ol>
+          <li>Deixe o painel do VelClipe aberto em outra aba.</li>
+          <li>Comece a gravar o rosto no celular (app VelClipe Gravar) e deixe o celular perto do notebook.</li>
+          <li>Aqui, toque em <b>Escolher a aba e gravar</b> e escolha a aba do VelClipe.</li>
+          <li>Vão tocar <b>3 bipes</b>. Fique quieto até o último: é com eles que o Claude acerta os dois vídeos.</li>
+          <li>Quando acabar, pare as duas gravações e envie as duas.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <label class="lin"><input type="checkbox" id="optMic" checked> Gravar o microfone do notebook (ajuda a sincronizar)</label>
+        <label class="lin"><input type="checkbox" id="optAba" checked> Gravar o som da aba</label>
+      </div>
+      <button class="bt rec" id="btIniciar"><span class="ponto"></span>Escolher a aba e gravar</button>
+      <p id="iniMsg" class="st erro"></p>
+    </div>
+
+    <div id="passo2" class="card oculto">
+      <div id="contagem" class="conta oculto">3</div>
+      <div class="grav"><span class="bola"></span><span id="tempo">00:00</span><span style="font-size:15px;color:var(--mut);font-weight:400" id="tamanho"></span></div>
+      <p class="sub">Pode trocar para a aba do VelClipe. Volte aqui para parar, ou clique em "Parar de compartilhar" na barra do navegador.</p>
+      <button class="bt sec" id="btParar">Parar a gravação</button>
+    </div>
+
+    <div id="passo3" class="card oculto">
+      <video id="previa" controls playsinline></video>
+      <p class="dica" id="infoArq"></p>
+      <label class="t" for="nota" style="margin-top:12px">Recado para a edição (opcional)</label>
+      <textarea id="nota" placeholder="Ex.: junta com o vídeo do celular das 22h10"></textarea>
+      <div style="height:12px"></div>
+      <button class="bt go" id="btEnviar">Enviar para o Claude</button>
+      <div class="dupla">
+        <button class="bt sec" id="btSalvar">Salvar uma cópia no notebook</button>
+        <button class="bt sec" id="btOutro">Gravar de novo</button>
+      </div>
+    </div>
+
+    <div id="passo4" class="card oculto">
+      <h1 id="envTitulo">Enviando…</h1>
+      <p class="sub">Deixe esta aba aberta até terminar.</p>
+      <div class="barra"><div id="barra"></div></div>
+      <p class="st" id="envSt"></p>
+      <button class="bt oculto" id="btNovo">Gravar outra</button>
+      <button class="bt sec oculto" id="btRetentar">Tentar de novo</button>
+    </div>
+  </section>
+</div>
+<script>
+{
+const API = "https://uanjwqnfoleguhugorhd.supabase.co/functions/v1/velclip-recebe";
+const $ = id => document.getElementById(id);
+const mostra = (el, s) => el.classList.toggle("oculto", !s);
+const passo = n => { for (const i of [1, 2, 3, 4]) mostra($("passo" + i), i === n); };
+let PIN = ""; try { PIN = localStorage.getItem("velclipe_pin") || ""; } catch (e) {}
+let gravado = null, urlPrev = null, enviado = false, inicio = 0;
+const mb = n => (n / 1048576).toFixed(n > 1e8 ? 0 : 1) + " MB";
+
+async function api(corpo) {
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...corpo, pin: PIN }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erro || ("erro " + r.status));
+  return j;
+}
+function entrar() { mostra($("telaPin"), false); mostra($("telaApp"), true); passo(1); }
+$("pinOk").onclick = async () => {
+  PIN = $("pin").value.trim(); $("pinMsg").textContent = "Conferindo…"; $("pinMsg").className = "st";
+  try { await api({ acao: "testar" }); try { localStorage.setItem("velclipe_pin", PIN); } catch (e) {} entrar(); }
+  catch (e) { $("pinMsg").textContent = e.message === "PIN errado" ? "PIN errado." : "Erro: " + e.message; $("pinMsg").className = "st erro"; }
+};
+$("pin").onkeydown = e => { if (e.key === "Enter") $("pinOk").click(); };
+
+let actx = null;
+function bipe(freq, dur) {
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.frequency.value = freq; o.type = "sine";
+  g.gain.setValueAtTime(0.0001, actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.9, actx.currentTime + 0.01);
+  g.gain.setValueAtTime(0.9, actx.currentTime + dur - 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+  o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
+}
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+let rec = null, fluxos = [], timer = null;
+$("btIniciar").onclick = async () => {
+  $("iniMsg").textContent = "";
+  try {
+    actx = actx || new AudioContext(); await actx.resume();
+    const tela = await navigator.mediaDevices.getDisplayMedia({
+      video: { frameRate: 30, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: $("optAba").checked, selfBrowserSurface: "exclude", surfaceSwitching: "include", preferCurrentTab: false
+    });
+    fluxos = [tela];
+    let mic = null;
+    if ($("optMic").checked) {
+      try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); fluxos.push(mic); }
+      catch (e) { $("iniMsg").textContent = "Sem microfone: vai gravar sem ele."; }
+    }
+    const destino = actx.createMediaStreamDestination();
+    let temSom = false;
+    for (const f of [tela, mic]) if (f && f.getAudioTracks().length) { actx.createMediaStreamSource(f).connect(destino); temSom = true; }
+    const faixas = [...tela.getVideoTracks(), ...(temSom ? destino.stream.getAudioTracks() : [])];
+    const tipos = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
+    const tipo = tipos.find(t => MediaRecorder.isTypeSupported(t)) || "";
+    rec = new MediaRecorder(new MediaStream(faixas), { mimeType: tipo, videoBitsPerSecond: 5000000, audioBitsPerSecond: 160000 });
+    const pedacos = []; let total = 0;
+    rec.ondataavailable = e => { if (e.data.size) { pedacos.push(e.data); total += e.data.size; $("tamanho").textContent = mb(total); } };
+    rec.onstop = () => {
+      clearInterval(timer); fluxos.forEach(f => f.getTracks().forEach(t => t.stop()));
+      gravado = new Blob(pedacos, { type: (rec.mimeType || "video/webm").split(";")[0] });
+      enviado = false;
+      if (urlPrev) URL.revokeObjectURL(urlPrev); urlPrev = URL.createObjectURL(gravado);
+      $("previa").src = urlPrev;
+      $("infoArq").textContent = $("tempo").textContent + " · " + mb(gravado.size);
+      passo(3);
+    };
+    tela.getVideoTracks()[0].onended = () => { if (rec && rec.state !== "inactive") rec.stop(); };
+    rec.start(1000);
+    inicio = Date.now(); $("tamanho").textContent = "";
+    timer = setInterval(() => { const s = Math.floor((Date.now() - inicio) / 1000); $("tempo").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 500);
+    passo(2); mostra($("contagem"), true);
+    for (const n of [3, 2, 1]) { $("contagem").textContent = n; bipe(n === 1 ? 1760 : 880, n === 1 ? 0.6 : 0.25); await espera(1000); }
+    $("contagem").textContent = "Gravando"; await espera(600); mostra($("contagem"), false);
+  } catch (e) {
+    fluxos.forEach(f => f.getTracks().forEach(t => t.stop()));
+    $("iniMsg").textContent = e.name === "NotAllowedError" ? "Você cancelou a escolha da aba. Tente de novo." : "Não deu para gravar: " + e.message + " (use o Chrome ou o Edge).";
+    passo(1);
+  }
+};
+$("btParar").onclick = () => { if (rec && rec.state !== "inactive") rec.stop(); };
+$("btOutro").onclick = () => { if (gravado && !enviado && !confirmarDescarte()) return; gravado = null; $("previa").removeAttribute("src"); passo(1); };
+let avisado = false;
+function confirmarDescarte() { if (avisado) return true; avisado = true; $("infoArq").textContent = "Essa gravação ainda não foi enviada. Toque de novo em \"Gravar de novo\" para descartar."; return false; }
+$("btNovo").onclick = () => { gravado = null; avisado = false; $("nota").value = ""; passo(1); };
+$("btSalvar").onclick = () => {
+  if (!gravado) return;
+  const a = document.createElement("a"); a.href = urlPrev; a.download = nomeArquivo(); document.body.appendChild(a); a.click(); a.remove();
+};
+function nomeArquivo() {
+  const d = new Date(inicio || Date.now()), p = n => String(n).padStart(2, "0");
+  const ext = gravado.type.includes("mp4") ? "mp4" : "webm";
+  return "tela-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + "." + ext;
+}
+function sobe(u, blob, onp) {
+  return new Promise((ok, falha) => {
+    const x = new XMLHttpRequest(); x.open("PUT", u);
+    x.setRequestHeader("Content-Type", "application/octet-stream"); x.setRequestHeader("x-upsert", "true");
+    x.upload.onprogress = e => onp(e.loaded);
+    x.onload = () => (x.status >= 200 && x.status < 300) ? ok() : falha(new Error("envio " + x.status));
+    x.onerror = () => falha(new Error("caiu a internet")); x.send(blob);
+  });
+}
+$("btRetentar").onclick = () => enviar();
+$("btEnviar").onclick = () => enviar();
+async function enviar() {
+  if (!gravado) return;
+  passo(4); mostra($("btNovo"), false); mostra($("btRetentar"), false);
+  $("envTitulo").textContent = "Enviando…"; $("envSt").className = "st"; $("barra").style.width = "0";
+  try {
+    const ini = await api({ acao: "iniciar", nome: nomeArquivo(), tamanho: gravado.size, tipo: gravado.type, nota: ("[tela] " + $("nota").value.trim()).trim() });
+    let feito = 0;
+    for (let i = 0; i < ini.urls.length; i++) {
+      const pedaco = gravado.slice(i * ini.parte, Math.min(gravado.size, (i + 1) * ini.parte));
+      for (let t = 1; ; t++) {
+        try {
+          await sobe(ini.urls[i], pedaco, l => { const p = (feito + l) / gravado.size; $("barra").style.width = (p * 100).toFixed(1) + "%"; $("envSt").textContent = Math.floor(p * 100) + "% · " + mb(feito + l) + " de " + mb(gravado.size); });
+          break;
+        } catch (e) { if (t >= 4) throw e; $("envSt").textContent = "Internet oscilou, tentando de novo…"; await espera(2500 * t); }
+      }
+      feito += pedaco.size;
+    }
+    await api({ acao: "concluir", id: ini.id });
+    enviado = true;
+    $("barra").style.width = "100%"; $("envTitulo").textContent = "Enviado!";
+    $("envSt").textContent = "Agora mande também o vídeo do rosto pelo celular. O Claude junta os dois."; $("envSt").className = "st ok";
+    mostra($("btNovo"), true);
+  } catch (e) {
+    passo(3);
+    $("infoArq").textContent = "Não deu para enviar (" + e.message + "). A gravação continua aqui: toque em Enviar de novo ou salve uma cópia no notebook.";
+    $("infoArq").className = "st erro";
+  }
+}
+addEventListener("beforeunload", e => { if ((gravado && !enviado) || (rec && rec.state === "recording")) { e.preventDefault(); e.returnValue = ""; } });
+if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { $("iniMsg").textContent = "Este navegador não grava a tela. Abra no Chrome ou no Edge do notebook."; }
+if (PIN) entrar(); else mostra($("telaPin"), true);
+}
+</script>
+</body>
+</html>
