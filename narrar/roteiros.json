@@ -1,0 +1,68 @@
+{
+ "roteiros": [
+  {
+   "id": "001",
+   "titulo": "Nessa cidade, quem mente encolhe",
+   "versao": 1,
+   "falas": [
+    {
+     "texto": "Nessa cidade, toda vez que alguém mente, encolhe um centímetro."
+    },
+    {
+     "texto": "Por isso o carteiro tem o tamanho de um gato."
+    },
+    {
+     "texto": "E o vendedor de carro usado cabe no seu bolso.",
+     "dica": "Narrador"
+    },
+    {
+     "texto": "Mas o Léo é o menino mais alto da escola. Ele nunca mentiu na vida."
+    },
+    {
+     "texto": "Já a Bia é a menor da turma. E ninguém sabe por quê."
+    },
+    {
+     "texto": "Um dia, ela mostrou um desenho pro Léo:"
+    },
+    {
+     "texto": "\"Ficou bonito?\"",
+     "dica": "Voz fininha da Bia"
+    },
+    {
+     "texto": "O desenho era horrível."
+    },
+    {
+     "texto": "E o Léo falou: \"Ficou lindo!\"",
+     "dica": "Voz do Léo, sem jeito"
+    },
+    {
+     "texto": "Na mesma hora, ele encolheu."
+    },
+    {
+     "texto": "E pra crescer de novo, só falando uma verdade que dói."
+    },
+    {
+     "texto": "Então o Léo respirou fundo e disse:"
+    },
+    {
+     "texto": "\"O desenho tá feio... mas eu gosto de você.\"",
+     "dica": "Voz do Léo, com vergonha"
+    },
+    {
+     "texto": "A Bia ficou vermelha e respondeu: \"Eu também gosto de você.\"",
+     "dica": "A parte entre aspas é a Bia"
+    },
+    {
+     "texto": "E cresceu até ficar do tamanho dele!"
+    },
+    {
+     "texto": "A Bia era a menor da escola porque passava o dia mentindo que não gostava dele."
+    },
+    {
+     "texto": "Comenta VERDADE se você já mentiu assim.",
+     "dica": "Animado, falando com quem assiste"
+    }
+   ]
+  }
+ ]
+}

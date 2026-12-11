@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0c12">
+<title>Narrar historinha</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+:root{--bg:#0b0c12;--card:#151722;--card2:#1c1f2e;--line:#2a2e42;--txt:#eef0f7;--mut:#9aa2b8;--acc:#7c5cff;--ok:#22e39a;--bad:#ff5466;--rec:#ff3d6e;--ama:#ffd23f}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.5 "Segoe UI",system-ui,Roboto,sans-serif}
+.app{max-width:560px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom));min-height:100%;display:flex;flex-direction:column}
+.topo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.topo i{width:38px;height:38px;border-radius:11px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800;position:relative}
+.topo i::after{content:"";position:absolute;right:5px;bottom:5px;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.topo b{font-size:21px}.topo span{color:var(--mut);font-size:15px;margin-left:auto}
+h1{font-size:26px;line-height:1.15;margin:4px 0 6px}
+h2{font-size:19px;margin:0 0 4px}
+p.sub{color:var(--mut);margin:0 0 16px;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+button{font:inherit}
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:14px;font-weight:700;font-size:18px;color:#fff;cursor:pointer;margin-bottom:10px;background:linear-gradient(135deg,var(--acc),#5b8cff);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bt.rec{background:linear-gradient(135deg,var(--rec),#ff7a45);min-height:70px;font-size:20px}
+.bt.sec{background:var(--card2);border:1px solid var(--line);font-weight:600}
+.bt.go{background:linear-gradient(135deg,#1fbf6b,#12a0a0);min-height:66px;font-size:20px}
+.bt.prox{min-height:96px;font-size:24px;background:linear-gradient(135deg,#1fbf6b,#12a0a0)}
+.bt:disabled{opacity:.5;cursor:default}
+.bt:focus-visible,.item:focus-visible{outline:3px solid var(--ama);outline-offset:2px}
+.ponto{width:16px;height:16px;border-radius:50%;background:#fff}
+input{width:100%;font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.st{margin:10px 0 0;font-weight:600}.ok{color:var(--ok)}.erro{color:var(--bad)}
+.oculto{display:none!important}
+.dica{font-size:14px;color:var(--mut);margin:6px 0 0}
+.item{display:block;width:100%;text-align:left;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.item b{display:block;font-size:18px;line-height:1.25}
+.item small{color:var(--mut)}
+.item .selo{float:right;font-size:13px;font-weight:700;color:var(--ok);margin-left:8px}
+.item .selo.novo{color:var(--ama)}
+ol.rot{margin:0;padding-left:26px}
+ol.rot li{margin:0 0 10px;font-size:18px;line-height:1.4}
+ol.rot li em{display:block;font-style:normal;font-size:13px;color:var(--ama);font-weight:700;letter-spacing:.02em}
+ul.dicas{margin:0;padding-left:20px;color:var(--mut);font-size:15px}ul.dicas b{color:var(--txt)}
+/* tela de gravação */
+#gravando{flex:1;display:flex;flex-direction:column}
+.gtopo{display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:8px}
+.gtopo .bola{width:14px;height:14px;border-radius:50%;background:var(--rec);animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.gtopo .cont{margin-left:auto;color:var(--mut);font-weight:600}
+.prog{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .2s}
+.nivel{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line)}
+.nivel div{height:100%;width:0;background:var(--ok)}
+.frase{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:20px 18px;margin-bottom:12px;min-height:38vh}
+.frase .quem{font-size:14px;font-weight:800;color:var(--ama);letter-spacing:.03em;margin-bottom:8px;text-transform:uppercase}
+.frase .txt{font-size:clamp(26px,7.4vw,40px);line-height:1.22;font-weight:700;overflow-wrap:anywhere}
+.frase.troca{animation:troca .18s ease-out}
+@keyframes troca{from{transform:translateY(10px);opacity:.3}}
+.depois{color:var(--mut);font-size:16px;margin:0 2px 14px;min-height:48px}
+.depois b{color:var(--txt);font-weight:600}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.conta{font-size:140px;font-weight:800;text-align:center;line-height:1;margin:auto 0}
+audio{width:100%;margin:6px 0 12px}
+.barra{height:14px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.barra div{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .3s}
+@media (prefers-reduced-motion:reduce){.gtopo .bola,.frase.troca{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo" id="topo"><i>V</i><b>Historinhas</b><span>Narrar e enviar</span></div>
+
+  <section id="telaPin" class="card oculto">
+    <h1>Digite seu PIN</h1>
+    <p class="sub">O mesmo do app de gravar vídeo. Só uma vez.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN" aria-label="PIN">
+    <p id="pinMsg" class="st" role="status"></p>
+    <button class="bt" id="pinOk">Entrar</button>
+  </section>
+
+  <section id="lista" class="oculto">
+    <h1>Escolha a historinha</h1>
+    <p class="sub">Toque em uma para ver o roteiro e gravar a sua voz.</p>
+    <div id="itens"></div>
+    <p id="listaMsg" class="st" role="status"></p>
+  </section>
+
+  <section id="preparo" class="oculto">
+    <h1 id="pTitulo"></h1>
+    <p class="sub" id="pInfo"></p>
+    <div class="card">
+      <h2>Antes de gravar</h2>
+      <ul class="dicas">
+        <li>Lugar <b>silencioso</b>, celular a <b>um palmo</b> da boca.</li>
+        <li>Leia <b>animado</b>, como quem conta uma fofoca boa.</li>
+        <li>Vai aparecer <b>uma frase por vez</b>. Leia, espere um instante e toque em <b>Próxima</b>.</li>
+        <li>Errou? Toque em <b>Errei, repetir</b> e leia a frase de novo. Não precisa recomeçar.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Roteiro inteiro</h2>
+      <p class="dica" style="margin:0 0 10px">Leia uma vez em voz alta para pegar o jeito.</p>
+      <ol class="rot" id="pRoteiro"></ol>
+    </div>
+    <button class="bt rec" id="btComecar"><span class="ponto"></span>Começar a gravar</button>
+    <p id="pMsg" class="st erro" role="alert"></p>
+    <button class="bt sec" id="btVoltar">Voltar para a lista</button>
+  </section>
+
+  <section id="gravando" class="oculto">
+    <div id="contagem" class="conta oculto" aria-live="assertive">3</div>
+    <div id="gCorpo" style="display:flex;flex-direction:column;flex:1">
+      <div class="gtopo"><span class="bola"></span><span id="tempo">00:00</span><span class="cont" id="gCont"></span></div>
+      <div class="prog"><div id="gProg"></div></div>
+      <div class="nivel" title="Volume do microfone"><div id="gNivel"></div></div>
+      <div class="frase" id="gFrase" aria-live="polite"><div class="quem" id="gQuem"></div><div class="txt" id="gTxt"></div></div>
+      <p class="depois" id="gDepois"></p>
+      <button class="bt prox" id="btProx">Próxima frase</button>
+      <div class="dupla">
+        <button class="bt sec" id="btErrei">Errei, repetir</button>
+        <button class="bt sec" id="btAnterior">Voltar uma frase</button>
+      </div>
+      <button class="bt sec" id="btCancelar" style="min-height:46px;font-size:15px">Parar e descartar</button>
+    </div>
+  </section>
+
+  <section id="revisar" class="oculto">
+    <h1>Ouça como ficou</h1>
+    <p class="sub" id="rInfo"></p>
+    <div class="card">
+      <audio id="previa" controls></audio>
+      <p class="dica">Não se preocupe com as pausas nem com as frases repetidas: o Claude corta tudo e deixa só a melhor leitura de cada frase.</p>
+    </div>
+    <button class="bt go" id="btEnviar">Enviar para o Claude</button>
+    <div class="dupla">
+      <button class="bt sec" id="btRegravar">Gravar de novo</button>
+      <button class="bt sec" id="btSalvar">Salvar uma cópia</button>
+    </div>
+    <p id="rMsg" class="st" role="status"></p>
+  </section>
+
+  <section id="enviando" class="card oculto">
+    <h1 id="envTitulo">Enviando…</h1>
+    <p class="sub" id="envSub">Deixe esta tela aberta até terminar.</p>
+    <div class="barra"><div id="barra"></div></div>
+    <p class="st" id="envSt" role="status"></p>
+    <button class="bt oculto" id="btOutra">Narrar outra historinha</button>
+  </section>
+</div>
+<script>
+{
+const API = "https://uanjwqnfoleguhugorhd.supabase.co/functions/v1/velclip-recebe";
+const $ = id => document.getElementById(id);
+const TELAS = ["telaPin", "lista", "preparo", "gravando", "revisar", "enviando"];
+const tela = n => { for (const t of TELAS) $(t).classList.toggle("oculto", t !== n); $("topo").classList.toggle("oculto", n === "gravando"); scrollTo(0, 0); };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const p2 = n => String(n).padStart(2, "0");
+const mmss = s => p2(Math.floor(s / 60)) + ":" + p2(Math.floor(s % 60));
+let PIN = ""; try { PIN = localStorage.getItem("velclipe_pin") || ""; } catch (e) {}
+let ROTEIROS = [], R = null;
+let rec = null, fluxo = null, actx = null, analisador = null, timer = null, raf = 0, trava = null;
+let t0 = 0, idx = 0, marcas = [], gravado = null, urlPrev = null, enviado = false, duracao = 0, iniciadoEm = null, descartar = false;
+
+async function api(corpo) {
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...corpo, pin: PIN }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erro || ("erro " + r.status));
+  return j;
+}
+$("pinOk").onclick = async () => {
+  PIN = $("pin").value.trim(); $("pinMsg").textContent = "Conferindo…"; $("pinMsg").className = "st";
+  try { await api({ acao: "testar" }); try { localStorage.setItem("velclipe_pin", PIN); } catch (e) {} abrirLista(); }
+  catch (e) { $("pinMsg").textContent = e.message === "PIN errado" ? "PIN errado." : "Não deu para conferir: " + e.message; $("pinMsg").className = "st erro"; }
+};
+$("pin").onkeydown = e => { if (e.key === "Enter") $("pinOk").click(); };
+
+const feitos = () => { try { return JSON.parse(localStorage.getItem("narrar_enviados") || "{}"); } catch (e) { return {}; } };
+async function abrirLista() {
+  tela("lista"); $("listaMsg").textContent = "Carregando…"; $("listaMsg").className = "st";
+  try {
+    const r = await fetch("roteiros.json?v=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("erro " + r.status);
+    ROTEIROS = (await r.json()).roteiros || [];
+    const f = feitos(), box = $("itens"); box.textContent = "";
+    for (const ro of ROTEIROS) {
+      const b = document.createElement("button"); b.className = "item"; b.type = "button";
+      const selo = document.createElement("span"); selo.className = "selo" + (f[ro.id] ? "" : " novo"); selo.textContent = f[ro.id] ? "Enviada" : "Falta gravar";
+      const t = document.createElement("b"); t.textContent = ro.titulo;
+      const s = document.createElement("small"); s.textContent = ro.falas.length + " frases · cerca de " + Math.round(estimaSeg(ro)) + " s";
+      b.append(selo, t, s); b.onclick = () => abrirPreparo(ro); box.append(b);
+    }
+    $("listaMsg").textContent = ROTEIROS.length ? "" : "Ainda não tem historinha para gravar. O Claude avisa quando tiver.";
+  } catch (e) { $("listaMsg").textContent = "Não deu para carregar os roteiros (" + e.message + "). Confira a internet e abra de novo."; $("listaMsg").className = "st erro"; }
+}
+const estimaSeg = ro => ro.falas.reduce((a, f) => a + f.texto.trim().split(/\s+/).length, 0) / 2.6;
+
+function abrirPreparo(ro) {
+  R = ro; $("pTitulo").textContent = ro.titulo;
+  $("pInfo").textContent = ro.falas.length + " frases, cerca de " + Math.round(estimaSeg(ro)) + " segundos de leitura." + (ro.obs ? " " + ro.obs : "");
+  const ol = $("pRoteiro"); ol.textContent = "";
+  for (const f of ro.falas) { const li = document.createElement("li"); if (f.dica) { const em = document.createElement("em"); em.textContent = f.dica; li.append(em); } li.append(f.texto); ol.append(li); }
+  $("pMsg").textContent = ""; tela("preparo");
+}
+$("btVoltar").onclick = () => abrirLista();
+
+function mostraFrase() {
+  const f = R.falas[idx], prox = R.falas[idx + 1];
+  $("gQuem").textContent = f.dica || ""; $("gQuem").classList.toggle("oculto", !f.dica);
+  $("gTxt").textContent = f.texto;
+  const d = $("gDepois"); d.textContent = "";
+  if (prox) { d.append("Depois: "); const b = document.createElement("b"); b.textContent = prox.texto; d.append(b); } else d.textContent = "Essa é a última frase.";
+  $("gCont").textContent = "Frase " + (idx + 1) + " de " + R.falas.length;
+  $("gProg").style.width = (idx / R.falas.length * 100) + "%";
+  $("btProx").textContent = prox ? "Próxima frase" : "Terminar";
+  $("btAnterior").disabled = idx === 0;
+  const fr = $("gFrase"); fr.classList.remove("troca"); void fr.offsetWidth; fr.classList.add("troca");
+}
+const agora = () => (performance.now() - t0) / 1000;
+const marca = (refez) => { marcas.push({ i: idx, t: +agora().toFixed(2) }); };
+
+$("btComecar").onclick = async () => {
+  $("pMsg").textContent = "";
+  if (!navigator.mediaDevices || !window.MediaRecorder) { $("pMsg").textContent = "Este navegador não grava áudio. Abra no Chrome."; return; }
+  try {
+    fluxo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  } catch (e) { $("pMsg").textContent = e.name === "NotAllowedError" ? "O microfone está bloqueado. Toque no cadeado ao lado do endereço, libere o microfone e tente de novo." : "Não achei o microfone: " + e.message; return; }
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); await actx.resume();
+    analisador = actx.createAnalyser(); analisador.fftSize = 1024; actx.createMediaStreamSource(fluxo).connect(analisador);
+    try { trava = await navigator.wakeLock.request("screen"); } catch (e) {}
+    const tipos = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+    const tipo = tipos.find(t => MediaRecorder.isTypeSupported(t)) || "";
+    rec = new MediaRecorder(fluxo, tipo ? { mimeType: tipo, audioBitsPerSecond: 128000 } : {});
+    const pedacos = []; descartar = false;
+    rec.ondataavailable = e => { if (e.data.size) pedacos.push(e.data); };
+    rec.onstop = () => {
+      clearInterval(timer); cancelAnimationFrame(raf); fluxo.getTracks().forEach(t => t.stop()); if (trava) { try { trava.release(); } catch (e) {} trava = null; }
+      if (descartar) { abrirPreparo(R); return; }
+      gravado = new Blob(pedacos, { type: (rec.mimeType || "audio/webm").split(";")[0] }); enviado = false;
+      if (urlPrev) URL.revokeObjectURL(urlPrev); urlPrev = URL.createObjectURL(gravado); $("previa").src = urlPrev;
+      const refeitas = marcas.length - new Set(marcas.map(m => m.i)).size;
+      $("rInfo").textContent = mmss(duracao) + " de gravação, " + R.falas.length + " frases" + (refeitas > 0 ? ", " + refeitas + (refeitas === 1 ? " repetida" : " repetidas") : "") + ".";
+      $("rMsg").textContent = ""; tela("revisar");
+    };
+    tela("gravando"); $("gCorpo").style.display = "none"; $("contagem").classList.remove("oculto");
+    for (const n of [3, 2, 1]) { $("contagem").textContent = n; await espera(800); }
+    $("contagem").classList.add("oculto"); $("gCorpo").style.display = "flex";
+    idx = 0; marcas = []; iniciadoEm = new Date();
+    rec.start(1000); t0 = performance.now();
+    marcas.push({ i: 0, t: 0.3 }); mostraFrase();
+    timer = setInterval(() => { $("tempo").textContent = mmss(agora()); }, 300);
+    const buf = new Uint8Array(analisador.fftSize);
+    const nivel = () => { analisador.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); $("gNivel").style.width = Math.min(100, m / 128 * 160) + "%"; $("gNivel").style.background = m > 118 ? "var(--bad)" : "var(--ok)"; raf = requestAnimationFrame(nivel); };
+    nivel();
+  } catch (e) { if (fluxo) fluxo.getTracks().forEach(t => t.stop()); tela("preparo"); $("pMsg").textContent = "Não deu para gravar: " + e.message; }
+};
+let ultimoToque = 0;
+const toqueOk = () => { const n = performance.now(); if (n - ultimoToque < 350) return false; ultimoToque = n; return true; };
+$("btProx").onclick = () => {
+  if (!rec || rec.state !== "recording" || !toqueOk()) return;
+  if (idx + 1 < R.falas.length) { idx++; marca(); mostraFrase(); }
+  else { duracao = agora(); $("gProg").style.width = "100%"; setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, 350); }
+};
+$("btErrei").onclick = () => { if (!rec || rec.state !== "recording" || !toqueOk()) return; marca(); mostraFrase(); if (navigator.vibrate) navigator.vibrate(40); };
+$("btAnterior").onclick = () => { if (!rec || rec.state !== "recording" || idx === 0 || !toqueOk()) return; idx--; marca(); mostraFrase(); };
+let pedeCancelar = 0;
+$("btCancelar").onclick = () => {
+  if (Date.now() - pedeCancelar > 4000) { pedeCancelar = Date.now(); $("btCancelar").textContent = "Toque de novo para descartar a gravação"; setTimeout(() => { $("btCancelar").textContent = "Parar e descartar"; }, 4000); return; }
+  descartar = true; pedeCancelar = 0; $("btCancelar").textContent = "Parar e descartar"; if (rec && rec.state !== "inactive") rec.stop();
+};
+addEventListener("keydown", e => { if ($("gravando").classList.contains("oculto")) return; if (e.code === "Space" || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); $("btProx").click(); } if (e.key === "r" || e.key === "R") $("btErrei").click(); });
+document.addEventListener("visibilitychange", async () => { if (document.visibilityState === "visible" && rec && rec.state === "recording" && !trava) { try { trava = await navigator.wakeLock.request("screen"); } catch (e) {} } });
+
+function nomeArquivo() {
+  const d = iniciadoEm || new Date();
+  const ext = gravado.type.includes("mp4") ? "m4a" : gravado.type.includes("ogg") ? "ogg" : "webm";
+  return "narracao-" + R.id + "-" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + "." + ext;
+}
+let pedeRegravar = 0;
+$("btRegravar").onclick = () => {
+  if (gravado && !enviado && Date.now() - pedeRegravar > 4000) { pedeRegravar = Date.now(); $("rMsg").textContent = "Essa gravação ainda não foi enviada. Toque de novo em \"Gravar de novo\" para descartar."; $("rMsg").className = "st erro"; return; }
+  gravado = null; $("previa").removeAttribute("src"); abrirPreparo(R);
+};
+$("btSalvar").onclick = () => { if (!gravado) return; const a = document.createElement("a"); a.href = urlPrev; a.download = nomeArquivo(); document.body.append(a); a.click(); a.remove(); };
+function sobe(u, blob, onp) {
+  return new Promise((ok, falha) => {
+    const x = new XMLHttpRequest(); x.open("PUT", u);
+    x.setRequestHeader("Content-Type", "application/octet-stream"); x.setRequestHeader("x-upsert", "true");
+    x.upload.onprogress = e => onp(e.loaded);
+    x.onload = () => (x.status >= 200 && x.status < 300) ? ok() : falha(new Error("envio " + x.status));
+    x.onerror = () => falha(new Error("caiu a internet")); x.send(blob);
+  });
+}
+$("btEnviar").onclick = async () => {
+  if (!gravado) return;
+  tela("enviando"); $("btOutra").classList.add("oculto"); $("envTitulo").textContent = "Enviando…"; $("envSub").textContent = "Deixe esta tela aberta até terminar."; $("envSt").className = "st"; $("envSt").textContent = ""; $("barra").style.width = "0";
+  try {
+    // recado que o Claude lê: id do roteiro, versão, fim e as marcas (frase:segundo)
+    const nota = "[narracao] id=" + R.id + " v=" + (R.versao || 1) + " n=" + R.falas.length + " fim=" + duracao.toFixed(2) + " marcas=" + marcas.map(m => m.i + ":" + m.t).join(",");
+    const ini = await api({ acao: "iniciar", nome: nomeArquivo(), tamanho: gravado.size, tipo: gravado.type, nota: nota.slice(0, 2000) });
+    let feito = 0;
+    for (let i = 0; i < ini.urls.length; i++) {
+      const pedaco = gravado.slice(i * ini.parte, Math.min(gravado.size, (i + 1) * ini.parte));
+      for (let t = 1; ; t++) {
+        try { await sobe(ini.urls[i], pedaco, l => { const p = (feito + l) / gravado.size; $("barra").style.width = (p * 100).toFixed(1) + "%"; $("envSt").textContent = Math.floor(p * 100) + "%"; }); break; }
+        catch (e) { if (t >= 4) throw e; $("envSt").textContent = "Internet oscilou, tentando de novo…"; await espera(2500 * t); }
+      }
+      feito += pedaco.size;
+    }
+    await api({ acao: "concluir", id: ini.id });
+    enviado = true; const f = feitos(); f[R.id] = Date.now(); try { localStorage.setItem("narrar_enviados", JSON.stringify(f)); } catch (e) {}
+    $("barra").style.width = "100%"; $("envTitulo").textContent = "Enviado!"; $("envSub").textContent = "";
+    $("envSt").textContent = "O Claude já pode montar o vídeo com a sua voz. Avise no chat que você mandou."; $("envSt").className = "st ok";
+    $("btOutra").classList.remove("oculto");
+  } catch (e) {
+    tela("revisar"); $("rMsg").textContent = "Não deu para enviar (" + e.message + "). A gravação continua aqui: toque em Enviar de novo ou salve uma cópia."; $("rMsg").className = "st erro";
+  }
+};
+$("btOutra").onclick = () => { gravado = null; abrirLista(); };
+addEventListener("beforeunload", e => { if ((gravado && !enviado) || (rec && rec.state === "recording")) { e.preventDefault(); e.returnValue = ""; } });
+if (PIN) abrirLista(); else tela("telaPin");
+}
+</script>
+</body>
+</html>
